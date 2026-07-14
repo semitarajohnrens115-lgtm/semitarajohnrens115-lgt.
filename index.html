@@ -1,0 +1,166 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Love You ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    background:linear-gradient(135deg,#ff9ec4,#ffc7e3);
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+}
+
+h1{
+    color:white;
+    margin-bottom:25px;
+    font-size:42px;
+}
+
+.buttons{
+    position:relative;
+    width:500px;
+    height:300px;
+}
+
+button{
+    padding:12px 30px;
+    border:none;
+    border-radius:12px;
+    font-size:20px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+#yes{
+    background:#4CAF50;
+    color:white;
+}
+
+.no{
+    position:absolute;
+    left:250px;
+    top:0;
+    background:#f44336;
+    color:white;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Do you love me? ❤️</h1>
+
+    <div class="buttons">
+        <button id="yes">Yes ❤️</button>
+        <button class="no">No</button>
+    </div>
+</div>
+
+<script>
+const area = document.querySelector(".buttons");
+
+document.getElementById("yes").onclick = () => {
+
+document.body.innerHTML = `
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1600&q=80");
+background-size:cover;
+background-position:center;
+overflow:hidden;
+}
+
+.overlay{
+position:absolute;
+inset:0;
+background:rgba(0,0,0,.45);
+}
+
+.box{
+position:relative;
+z-index:2;
+width:420px;
+padding:40px;
+text-align:center;
+border-radius:20px;
+backdrop-filter:blur(12px);
+background:rgba(255,255,255,.12);
+border:1px solid rgba(255,255,255,.3);
+box-shadow:0 0 40px rgba(255,255,255,.2);
+animation:pop .6s ease;
+}
+
+.box h1{
+color:white;
+font-size:45px;
+margin-bottom:15px;
+}
+
+.box p{
+color:#ffe6f2;
+font-size:22px;
+}
+
+@keyframes pop{
+from{transform:scale(.5);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+</style>
+
+<div class="overlay"></div>
+
+<div class="box">
+<h1> I Love You Nish </h1>
+<p>ik you can't click No cuz u love me😜</p>
+</div>
+`;
+};
+
+// Playful "No" button behavior
+area.addEventListener("click", (e)=>{
+
+    if(!e.target.classList.contains("no")) return;
+
+    // Move clicked No button
+    e.target.style.left = Math.random()*420 + "px";
+    e.target.style.top = Math.random()*240 + "px";
+
+    // Add one extra No button each click
+    const btn = document.createElement("button");
+    btn.className = "no";
+    btn.textContent = "No";
+    btn.style.left = Math.random()*420 + "px";
+    btn.style.top = Math.random()*240 + "px";
+    area.appendChild(btn);
+});
+</script>
+
+</body>
+</html>
